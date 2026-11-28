@@ -18,30 +18,31 @@ TraceGuard | Supply Chain Traceability
 <section class="portals">
 
     <h2>Choose Your Portal</h2>
-    <a href="{{ url_for('portal', role='manufacturer') }}"
-   class="portal-card">
-    <h3>Manufacturer</h3>
-    <p>Manage products, batches and product recalls.</p>
-</a>
+    <div class="portal-container">
+        <a href="{{ url_for('portal', role='manufacturer') }}"
+           class="portal-card">
+            <h3>Manufacturer</h3>
+            <p>Manage products, batches and product recalls.</p>
+        </a>
 
-<a href="{{ url_for('portal', role='distributor') }}"
-   class="portal-card">
-    <h3>Distributor</h3>
-    <p>Manage received stock, shipments and inventory.</p>
-</a>
+        <a href="{{ url_for('portal', role='distributor') }}"
+           class="portal-card">
+            <h3>Distributor</h3>
+            <p>Manage received stock, shipments and inventory.</p>
+        </a>
 
-<a href="{{ url_for('portal', role='retailer') }}"
-   class="portal-card">
-    <h3>Retailer</h3>
-    <p>Track inventory, sales and recall instructions.</p>
-</a>
+        <a href="{{ url_for('portal', role='retailer') }}"
+           class="portal-card">
+            <h3>Retailer</h3>
+            <p>Track inventory, sales and recall instructions.</p>
+        </a>
 
-<a href="{{ url_for('portal', role='customer') }}"
-   class="portal-card">
-    <h3>Customer</h3>
-    <p>Verify products and check batch recall status.</p>
-</a>
-  
+        <a href="{{ url_for('portal', role='customer') }}"
+           class="portal-card">
+            <h3>Customer</h3>
+            <p>Verify products and check batch recall status.</p>
+        </a>
+    </div>
 
 </section>
 

@@ -8,40 +8,45 @@
 
     <title>{% block title %}TraceGuard{% endblock %}</title>
 
-    <!-- Connect CSS -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <!-- Shared Header and Navigation -->
     <header>
 
         <div class="header-content">
 
             <div class="brand">
-                <h2>TraceGuard</h2>
+                <p class="brand-name">TraceGuard</p>
                 <p>Product Traceability & Recall Management</p>
             </div>
 
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Primary navigation">
 
-                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('home') }}"
+                   {% if request.endpoint == "home" %}aria-current="page"{% endif %}>
+                    Home
+                </a>
 
-                <a href="{{ url_for('portal', role='manufacturer') }}">
+                <a href="{{ url_for('portal', role='manufacturer') }}"
+                   {% if role|default("") == "manufacturer" %}aria-current="page"{% endif %}>
                     Manufacturer
                 </a>
 
-                <a href="{{ url_for('portal', role='distributor') }}">
+                <a href="{{ url_for('portal', role='distributor') }}"
+                   {% if role|default("") == "distributor" %}aria-current="page"{% endif %}>
                     Distributor
                 </a>
 
-                <a href="{{ url_for('portal', role='retailer') }}">
+                <a href="{{ url_for('portal', role='retailer') }}"
+                   {% if role|default("") == "retailer" %}aria-current="page"{% endif %}>
                     Retailer
                 </a>
 
-                <a href="{{ url_for('portal', role='customer') }}">
+                <a href="{{ url_for('portal', role='customer') }}"
+                   {% if role|default("") == "customer" %}aria-current="page"{% endif %}>
                     Customer
                 </a>
 
@@ -51,13 +56,11 @@
 
     </header>
 
-    <!-- Page-specific Content -->
     <main>
         {% block content %}
         {% endblock %}
     </main>
 
-    <!-- Shared Footer -->
     <footer>
         <p>TraceGuard | Supply Chain Transparency</p>
     </footer>
