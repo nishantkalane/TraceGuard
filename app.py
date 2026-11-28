@@ -38,9 +38,10 @@ def portal(role):
         return "Portal not found", 404
 
     return render_template(
-        "portal.html",
-        portal=selected_portal
-    )
+    "portal.html",
+    portal=selected_portal,
+    role=role.lower()
+)
 
 if __name__ == "__main__":
     app.run(debug=app.config["DEBUG"])
