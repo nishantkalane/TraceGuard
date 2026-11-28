@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+TraceGuard | {{ portal.title }}
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>{{ portal.title }}</h1>
+
+    <p>{{ portal.description }}</p>
+
+    <p>
+        Welcome to your TraceGuard workspace.
+    </p>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        Back to Homepage
+    </a>
+
+</section>
+
+{% endblock %}

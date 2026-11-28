@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+TraceGuard | Supply Chain Traceability
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Complete Supply Chain Visibility</h1>
+
+    <p>
+        Track products, trace distribution networks,
+        and manage product recalls with TraceGuard.
+    </p>
+</section>
+
+<section class="portals">
+
+    <h2>Choose Your Portal</h2>
+    <a href="{{ url_for('portal', role='manufacturer') }}"
+   class="portal-card">
+    <h3>Manufacturer</h3>
+    <p>Manage products, batches and product recalls.</p>
+</a>
+
+<a href="{{ url_for('portal', role='distributor') }}"
+   class="portal-card">
+    <h3>Distributor</h3>
+    <p>Manage received stock, shipments and inventory.</p>
+</a>
+
+<a href="{{ url_for('portal', role='retailer') }}"
+   class="portal-card">
+    <h3>Retailer</h3>
+    <p>Track inventory, sales and recall instructions.</p>
+</a>
+
+<a href="{{ url_for('portal', role='customer') }}"
+   class="portal-card">
+    <h3>Customer</h3>
+    <p>Verify products and check batch recall status.</p>
+</a>
+  
+
+</section>
+
+{% endblock %}

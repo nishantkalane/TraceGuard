@@ -1,0 +1,134 @@
+/* General page styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #1f2937;
+}
+
+/* Header */
+header {
+    background-color: #123b5d;
+    color: white;
+    padding: 25px 40px;
+}
+
+header h2 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: #dbeafe;
+}
+
+/* Main content */
+main {
+    min-height: 65vh;
+    padding: 50px 40px;
+}
+
+/* Footer */
+footer {
+    background-color: #123b5d;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+/* Homepage Hero */
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: #123b5d;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+/* Portal Section */
+.portals {
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.portals h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Portal Cards */
+.portal-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.portal-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.portal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.portal-card h3 {
+    color: #123b5d;
+    margin-top: 0;
+}
+
+.portal-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Mobile Layout */
+@media (max-width: 650px) {
+    .portal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
+/* Make portal cards clickable */
+.portal-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.portal-card:hover h3 {
+    color: #2563eb;
+}
+
+/* Back to homepage link */
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    background-color: #123b5d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.back-link:hover {
+    background-color: #1e5a85;
+}
