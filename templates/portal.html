@@ -1,193 +1,247 @@
 {% extends "base.html" %}
 
-{% block title %}
-TraceGuard | {{ portal.title }}
-{% endblock %}
+{% block title %}TraceGuard | {{ portal.title }}{% endblock %}
 
 {% block content %}
-
 <section class="dashboard">
-
     <div class="dashboard-heading">
-        <h1>{{ portal.title }}</h1>
-        <p>{{ portal.description }}</p>
+        <div>
+            <p class="eyebrow">{{ role|replace("_", " ")|upper }} WORKSPACE</p>
+            <h1>{{ portal.title }}</h1>
+            <p>{{ portal.description }}</p>
+        </div>
+        <a class="text-link" href="{{ url_for('main.home') }}">← All workspaces</a>
     </div>
 
     {% if role == "manufacturer" %}
-
-        <h2>Manufacturer Overview</h2>
-
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-                <h3>Products</h3>
-                <p>Manage your manufactured products.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Production Batches</h3>
-                <p>Create and monitor production batches.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Distribution Network</h3>
-                <p>Monitor distributors and retailers.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Batch Traceability</h3>
-                <p>Trace products across the supply chain.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Product Recalls</h3>
-                <p>Initiate and monitor product recalls.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Reports</h3>
-                <p>Review production and distribution reports.</p>
-            </div>
-
+    <section class="section-block">
+        <div class="section-heading">
+            <div><p class="eyebrow">AT A GLANCE</p><h2>Production overview</h2></div>
         </div>
-
-        {% elif role == "distributor" %}
-
-        <h2>Distributor Overview</h2>
-
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-                <h3>Incoming Shipments</h3>
-                <p>View products received from manufacturers.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Inventory</h3>
-                <p>Monitor available stock across batches.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Retailer Management</h3>
-                <p>Manage retailers connected to your distribution network.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Outgoing Shipments</h3>
-                <p>Transfer products to registered retailers.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Recall Notifications</h3>
-                <p>View and acknowledge manufacturer recall instructions.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Returns Management</h3>
-                <p>Track recalled and returned product quantities.</p>
-            </div>
-
+        <div class="stats-grid">
+            <article class="stat-card"><span>Products</span><strong>{{ dashboard.stats.products }}</strong><small>Unique product lines</small></article>
+            <article class="stat-card"><span>Total batches</span><strong>{{ dashboard.stats.batches }}</strong><small>Tracked production lots</small></article>
+            <article class="stat-card"><span>Active recalls</span><strong>{{ dashboard.stats.active_recalls }}</strong><small>Notices requiring action</small></article>
+            <article class="stat-card"><span>Distributors</span><strong>{{ dashboard.stats.distributors }}</strong><small>Partners with inventory</small></article>
         </div>
-    
-    {% elif role == "retailer" %}
+    </section>
 
-        <h2>Retailer Overview</h2>
+    <div class="content-columns">
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Create a batch</h2></div></div>
+            <form class="form-grid" data-api-form action="{{ url_for('api.add_batch') }}" method="post">
+                <label>Batch ID<input name="batch_id" placeholder="WTR-2026-003" maxlength="64" required></label>
+                <label>Product name<input name="product_name" placeholder="Product name" maxlength="120" required></label>
+                <label>Manufacturer<input name="manufacturer" placeholder="Company name" maxlength="120" required></label>
+                <label>Quantity<input name="quantity" type="number" min="1" max="10000000" required></label>
+                <label>Production date<input name="production_date" type="date" required></label>
+                <label>Expiry date<input name="expiry_date" type="date" required></label>
+                <button class="button button-primary" type="submit">Create batch</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">RECALL RESPONSE</p><h2>Issue a recall</h2></div></div>
+            <form class="form-grid" data-api-form action="{{ url_for('api.add_recall') }}" method="post">
+                <label>Batch ID<input name="batch_id" placeholder="Select a batch ID" maxlength="64" required></label>
+                <label>Reason<textarea name="reason" rows="3" maxlength="500" placeholder="Describe the issue" required></textarea></label>
+                <label>Handling instructions<textarea name="instructions" rows="3" maxlength="500" placeholder="Stop sale, isolate stock, and follow up"></textarea></label>
+                <button class="button button-danger" type="submit">Create recall notice</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </div>
 
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-                <h3>Received Stock</h3>
-                <p>View products received from distributors.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Inventory Management</h3>
-                <p>Monitor available stock across product batches.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Sales Management</h3>
-                <p>Record product sales and track sold quantities.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Batch Verification</h3>
-                <p>Verify product batch information and status.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Recall Notifications</h3>
-                <p>View recall instructions and acknowledge notices.</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Recall Compliance</h3>
-                <p>Block recalled stock and track returned quantities.</p>
-            </div>
-
+    <section class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">TRACEABILITY</p><h2>Batch register</h2></div><span class="subtle">{{ dashboard.batches|length }} batches</span></div>
+        {% if dashboard.batches %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Batch</th><th>Product</th><th>Manufacturer</th><th>Quantity</th><th>Production</th><th>Expiry</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for batch in dashboard.batches %}
+                    <tr>
+                        <td><strong>{{ batch.batch_id }}</strong></td><td>{{ batch.product_name }}</td>
+                        <td>{{ batch.manufacturer }}</td><td>{{ batch.quantity }}</td>
+                        <td>{{ batch.production_date }}</td><td>{{ batch.expiry_date }}</td>
+                        <td><span class="status-badge status-{{ batch.status }}">{{ batch.status|title }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
+        {% else %}<p class="empty-state">No batches have been created yet.</p>{% endif %}
+    </section>
 
+    <section class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">RECALL MANAGEMENT</p><h2>Recall notices</h2></div></div>
+        {% if dashboard.recalls %}
+        <div class="notice-list">
+            {% for recall in dashboard.recalls %}
+            <article class="notice-card notice-{{ recall.status }}">
+                <div><span class="status-badge status-{{ recall.status }}">{{ recall.status|title }}</span><h3>{{ recall.batch_id }}</h3><p>{{ recall.reason }}</p>
+                    {% if recall.instructions %}<p class="subtle">{{ recall.instructions }}</p>{% endif %}
+                </div>
+                <time>{{ recall.created_at }}</time>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}<p class="empty-state">There are no recall notices.</p>{% endif %}
+    </section>
 
-        
-    {% elif role == "customer" %}
+    {% elif role in ("distributor", "retailer") %}
+    <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>{{ "Distribution" if role == "distributor" else "Store" }} overview</h2></div></div>
+        <div class="stats-grid stats-grid-three">
+            <article class="stat-card"><span>Available inventory</span><strong>{{ dashboard.stats.inventory_units }}</strong><small>Units currently recorded</small></article>
+            <article class="stat-card"><span>Batch lines</span><strong>{{ dashboard.stats.inventory_batches }}</strong><small>Inventory records</small></article>
+            <article class="stat-card"><span>Active recalls</span><strong>{{ dashboard.stats.active_recalls }}</strong><small>Notices for your stock</small></article>
+        </div>
+    </section>
 
-        <h2>Product Verification</h2>
-
-        <div class="verification-container">
-
-            <div class="verification-card">
-
-                <h3>Verify Your Product</h3>
-
-                <p>
-                    Enter the batch ID printed on your product
-                    to check its authenticity and recall status.
-                </p>
-
-                <form>
-                    <label for="batch_id">Product Batch ID</label>
-
-                    <input
-                        type="text"
-                        id="batch_id"
-                        name="batch_id"
-                        placeholder="Example: WTR-2026-001"
-                        required
-                    >
-
-                    <button type="button">
-                        Verify Product
-                    </button>
-                </form>
-
-                <p class="verification-note">
-                    Product verification is a visual preview and is not connected yet.
-                </p>
-
+    <div class="content-columns">
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">STOCK ON HAND</p><h2>Inventory</h2></div></div>
+            {% if dashboard.inventory %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Batch</th><th>Location</th><th>Stock</th><th>Batch status</th></tr></thead>
+                    <tbody>
+                        {% for item in dashboard.inventory %}
+                        {% set batch = dashboard.batches|selectattr("batch_id", "equalto", item.batch_id)|first %}
+                        <tr><td><strong>{{ item.batch_id }}</strong></td><td>{{ item.location }}</td><td>{{ item.quantity }}</td>
+                            <td><span class="status-badge status-{{ batch.status }}">{{ batch.status|title }}</span></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
+            {% else %}<p class="empty-state">No inventory is recorded for this portal.</p>{% endif %}
+        </section>
 
+        {% if role == "distributor" %}
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">OUTGOING STOCK</p><h2>Transfer to retailer</h2></div></div>
+            <form class="form-grid" data-api-form action="{{ url_for('api.add_transfer') }}" method="post">
+                <label>Batch ID<input name="batch_id" placeholder="WTR-2026-002" maxlength="64" required></label>
+                <label>Retailer name<input name="retailer" placeholder="Retailer organization" maxlength="120" required></label>
+                <label>Quantity<input name="quantity" type="number" min="1" max="10000000" required></label>
+                <button class="button button-primary" type="submit">Record transfer</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+        {% else %}
+        <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">CUSTOMER CHECK</p><h2>Verify a batch</h2></div></div>
+            <p class="panel-copy">Look up any batch ID to confirm product details and current recall status.</p>
+            <form class="form-grid" action="{{ url_for('portals.portal', role='retailer') }}" method="get">
+                <label>Batch ID<input name="batch_id" placeholder="WTR-2026-002" value="{{ searched_batch_id }}" maxlength="64" required></label>
+                <button class="button button-secondary" type="submit">Check batch</button>
+            </form>
+        </section>
+        {% endif %}
+    </div>
+
+    {% if role == "distributor" and dashboard.transfers %}
+    <section class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">MOVEMENT HISTORY</p><h2>Retailer transfers</h2></div></div>
+        <div class="table-wrap">
+            <table><thead><tr><th>Batch</th><th>Retailer</th><th>Quantity</th><th>Recorded</th></tr></thead>
+                <tbody>{% for transfer in dashboard.transfers %}<tr><td>{{ transfer.batch_id }}</td><td>{{ transfer.retailer }}</td><td>{{ transfer.quantity }}</td><td>{{ transfer.created_at }}</td></tr>{% endfor %}</tbody>
+            </table>
         </div>
-
-        <div class="customer-information">
-
-            <h3>Why Verify Your Product?</h3>
-
-            <p>
-                TraceGuard helps customers access product
-                traceability information and recall updates.
-            </p>
-
-        </div>
-
-    {% else %}
-
-        <h2>Welcome to your workspace</h2>
-
-        <p>Your role-specific dashboard will be developed next.</p>
-
+    </section>
     {% endif %}
 
+    {% if role == "retailer" and searched_batch_id %}
+    <section class="panel section-block verification-result" aria-live="polite">
+        <div class="panel-heading"><div><p class="eyebrow">PRODUCT LOOKUP</p><h2>Verification result</h2></div></div>
+        {% if verification %}
+            <div class="result-banner {{ 'result-danger' if verification.recalled else 'result-safe' }}">
+                <strong>{{ "Recall notice for this batch" if verification.recalled else "No active recall found" }}</strong>
+                <span>{{ verification.batch.batch_id }} | {{ verification.batch.product_name }}</span>
+            </div>
+            <dl class="detail-list">
+                <div><dt>Manufacturer</dt><dd>{{ verification.batch.manufacturer }}</dd></div>
+                <div><dt>Production date</dt><dd>{{ verification.batch.production_date }}</dd></div>
+                <div><dt>Expiry date</dt><dd>{{ verification.batch.expiry_date }}</dd></div>
+                <div><dt>Batch status</dt><dd>{{ verification.batch.status|title }}</dd></div>
+            </dl>
+            {% if verification.recall %}<p class="recall-reason"><strong>Recall reason:</strong> {{ verification.recall.reason }}</p>{% endif %}
+        {% else %}
+            <div class="result-banner result-neutral"><strong>Batch not found</strong><span>Check the ID printed on the package and try again.</span></div>
+        {% endif %}
+    </section>
+    {% endif %}
 
+    <section class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">SAFETY NOTICES</p><h2>Recall notifications</h2></div></div>
+        {% if dashboard.recalls %}
+        <div class="notice-list">
+            {% for recall in dashboard.recalls %}
+            <article class="notice-card notice-{{ recall.status }}">
+                <div>
+                    <span class="status-badge status-{{ recall.status }}">{{ recall.status|title }}</span>
+                    <h3>{{ recall.batch_id }}</h3><p>{{ recall.reason }}</p>
+                    {% if recall.instructions %}<p class="subtle">{{ recall.instructions }}</p>{% endif %}
+                </div>
+                <form class="ack-form" data-api-form action="{{ url_for('api.acknowledge', recall_id=recall.recall_id) }}" method="post">
+                    <input type="hidden" name="role" value="{{ role }}">
+                    <label>Organization name
+                        <select name="stakeholder" required>
+                            {% for item in dashboard.inventory|selectattr("batch_id", "equalto", recall.batch_id)|unique(attribute="location") %}
+                            <option value="{{ item.location }}">{{ item.location }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    {% set acknowledged = dashboard.acknowledgements|selectattr("recall_id", "equalto", recall.recall_id)|selectattr("role", "equalto", role)|list %}
+                    {% if acknowledged %}<span class="acknowledged-label">Acknowledgement on file</span>{% endif %}
+                    <button class="button button-secondary" type="submit">Acknowledge recall</button>
+                    <p class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}<p class="empty-state">No recall notices are currently associated with your inventory.</p>{% endif %}
+    </section>
+
+    {% elif role == "customer" %}
+    <div class="customer-layout">
+        <section class="panel verify-panel">
+            <p class="eyebrow">PRODUCT SAFETY LOOKUP</p>
+            <h2>Verify a product batch</h2>
+            <p class="panel-copy">Enter the batch ID printed on the product packaging. We will show the recorded product details and whether an active recall is associated with that batch.</p>
+            <form class="form-grid" action="{{ url_for('portals.portal', role='customer') }}" method="get">
+                <label for="customer-batch-id">Product batch ID</label>
+                <input id="customer-batch-id" name="batch_id" placeholder="Example: WTR-2026-001" value="{{ searched_batch_id }}" maxlength="64" required>
+                <button class="button button-primary" type="submit">Verify batch</button>
+            </form>
+            {% if searched_batch_id %}
+            <div class="verification-result" aria-live="polite">
+                {% if verification %}
+                <div class="result-banner {{ 'result-danger' if verification.recalled else 'result-safe' }}">
+                    <strong>{{ "Recall notice for this batch" if verification.recalled else "No active recall found" }}</strong>
+                    <span>{{ verification.batch.batch_id }} | {{ verification.batch.product_name }}</span>
+                </div>
+                <dl class="detail-list">
+                    <div><dt>Manufacturer</dt><dd>{{ verification.batch.manufacturer }}</dd></div>
+                    <div><dt>Production date</dt><dd>{{ verification.batch.production_date }}</dd></div>
+                    <div><dt>Expiry date</dt><dd>{{ verification.batch.expiry_date }}</dd></div>
+                    <div><dt>Batch status</dt><dd>{{ verification.batch.status|title }}</dd></div>
+                </dl>
+                {% if verification.recall %}<p class="recall-reason"><strong>Recall reason:</strong> {{ verification.recall.reason }}</p>{% endif %}
+                {% else %}
+                <div class="result-banner result-neutral"><strong>Batch not found</strong><span>Check the ID printed on the package and try again.</span></div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </section>
+        <aside class="customer-aside">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>Information you can act on</h2>
+            <p>TraceGuard connects each batch to its manufacturer and current safety notices, helping customers quickly check a product before use.</p>
+            <p class="data-note">This learning-project demo uses sample records. For product safety concerns, follow the manufacturer's official recall instructions.</p>
+        </aside>
+    </div>
+    {% endif %}
 </section>
-
 {% endblock %}

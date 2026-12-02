@@ -1,49 +1,76 @@
 {% extends "base.html" %}
 
-{% block title %}
-TraceGuard | Supply Chain Traceability
-{% endblock %}
+{% block title %}TraceGuard | Product traceability{% endblock %}
 
 {% block content %}
-
 <section class="hero">
-    <h1>Complete Supply Chain Visibility</h1>
-
-    <p>
-        Track products, trace distribution networks,
-        and manage product recalls with TraceGuard.
-    </p>
-</section>
-
-<section class="portals">
-
-    <h2>Choose Your Portal</h2>
-    <div class="portal-container">
-        <a href="{{ url_for('portal', role='manufacturer') }}"
-           class="portal-card">
-            <h3>Manufacturer</h3>
-            <p>Manage products, batches and product recalls.</p>
-        </a>
-
-        <a href="{{ url_for('portal', role='distributor') }}"
-           class="portal-card">
-            <h3>Distributor</h3>
-            <p>Manage received stock, shipments and inventory.</p>
-        </a>
-
-        <a href="{{ url_for('portal', role='retailer') }}"
-           class="portal-card">
-            <h3>Retailer</h3>
-            <p>Track inventory, sales and recall instructions.</p>
-        </a>
-
-        <a href="{{ url_for('portal', role='customer') }}"
-           class="portal-card">
-            <h3>Customer</h3>
-            <p>Verify products and check batch recall status.</p>
+    <div class="hero-copy">
+        <p class="eyebrow">PRODUCT TRACEABILITY &amp; RECALL RESPONSE</p>
+        <h1>Know where every batch goes.</h1>
+        <p class="hero-description">
+            TraceGuard connects manufacturers, distributors, retailers and customers
+            with the product and recall information they need to act with confidence.
+        </p>
+        <a class="button button-primary" href="{{ url_for('portals.portal', role='manufacturer') }}">
+            Open the manufacturer portal
         </a>
     </div>
-
+    <div class="hero-panel" aria-label="Traceability overview">
+        <p class="eyebrow">ONE CONNECTED SUPPLY CHAIN</p>
+        <div class="trace-flow">
+            <span>Manufacturer</span><i aria-hidden="true"></i>
+            <span>Distributor</span><i aria-hidden="true"></i>
+            <span>Retailer</span><i aria-hidden="true"></i>
+            <span>Customer</span>
+        </div>
+        <p>Batch records and recall notices stay connected at every step.</p>
+    </div>
 </section>
 
+<section class="section-block portal-section" aria-labelledby="portals-heading">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ONE PLATFORM, FOUR PERSPECTIVES</p>
+            <h2 id="portals-heading">Choose your workspace</h2>
+        </div>
+        <p>Open a role-based portal to explore the traceability workflow.</p>
+    </div>
+    <div class="portal-grid">
+        <a class="portal-card" href="{{ url_for('portals.portal', role='manufacturer') }}">
+            <span class="card-number">01</span>
+            <h3>Manufacturer</h3>
+            <p>Create batches, monitor distribution and issue product recalls.</p>
+            <span class="card-link">Manage production <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="portal-card" href="{{ url_for('portals.portal', role='distributor') }}">
+            <span class="card-number">02</span>
+            <h3>Distributor</h3>
+            <p>Review incoming stock, record retailer transfers and receive alerts.</p>
+            <span class="card-link">Manage distribution <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="portal-card" href="{{ url_for('portals.portal', role='retailer') }}">
+            <span class="card-number">03</span>
+            <h3>Retailer</h3>
+            <p>Check available inventory and acknowledge important recall notices.</p>
+            <span class="card-link">Review store inventory <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="portal-card" href="{{ url_for('portals.portal', role='customer') }}">
+            <span class="card-number">04</span>
+            <h3>Customer</h3>
+            <p>Verify a product batch and see whether an active recall affects it.</p>
+            <span class="card-link">Verify a product <span aria-hidden="true">→</span></span>
+        </a>
+    </div>
+</section>
+
+<section class="trust-strip">
+    <div>
+        <p class="eyebrow">BUILT FOR CLEAR, TIMELY ACTION</p>
+        <h2>Trace a batch. Share a notice. Protect trust.</h2>
+    </div>
+    <p>
+        Follow product movement across the supply chain and make recall information
+        accessible to the people who need it.
+    </p>
+</section>
 {% endblock %}

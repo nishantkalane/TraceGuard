@@ -1,69 +1,47 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b5d">
     <title>{% block title %}TraceGuard{% endblock %}</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
-
 <body>
-
-    <header>
-
+    <header class="site-header">
         <div class="header-content">
-
-            <div class="brand">
-                <p class="brand-name">TraceGuard</p>
-                <p>Product Traceability & Recall Management</p>
-            </div>
-
+            <a class="brand" href="{{ url_for('main.home') }}" aria-label="TraceGuard home">
+                <span class="brand-mark" aria-hidden="true">TG</span>
+                <span>
+                    <span class="brand-name">TraceGuard</span>
+                    <span class="brand-caption">Product traceability &amp; recall management</span>
+                </span>
+            </a>
             <nav class="navbar" aria-label="Primary navigation">
-
-                <a href="{{ url_for('home') }}"
-                   {% if request.endpoint == "home" %}aria-current="page"{% endif %}>
-                    Home
-                </a>
-
-                <a href="{{ url_for('portal', role='manufacturer') }}"
-                   {% if role|default("") == "manufacturer" %}aria-current="page"{% endif %}>
-                    Manufacturer
-                </a>
-
-                <a href="{{ url_for('portal', role='distributor') }}"
-                   {% if role|default("") == "distributor" %}aria-current="page"{% endif %}>
-                    Distributor
-                </a>
-
-                <a href="{{ url_for('portal', role='retailer') }}"
-                   {% if role|default("") == "retailer" %}aria-current="page"{% endif %}>
-                    Retailer
-                </a>
-
-                <a href="{{ url_for('portal', role='customer') }}"
-                   {% if role|default("") == "customer" %}aria-current="page"{% endif %}>
-                    Customer
-                </a>
-
+                <a href="{{ url_for('main.home') }}"
+                   {% if request.endpoint == "main.home" %}aria-current="page"{% endif %}>Home</a>
+                <a href="{{ url_for('portals.portal', role='manufacturer') }}"
+                   {% if role|default("") == "manufacturer" %}aria-current="page"{% endif %}>Manufacturer</a>
+                <a href="{{ url_for('portals.portal', role='distributor') }}"
+                   {% if role|default("") == "distributor" %}aria-current="page"{% endif %}>Distributor</a>
+                <a href="{{ url_for('portals.portal', role='retailer') }}"
+                   {% if role|default("") == "retailer" %}aria-current="page"{% endif %}>Retailer</a>
+                <a href="{{ url_for('portals.portal', role='customer') }}"
+                   {% if role|default("") == "customer" %}aria-current="page"{% endif %}>Customer</a>
             </nav>
-
         </div>
-
     </header>
 
     <main>
-        {% block content %}
-        {% endblock %}
+        {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <p>TraceGuard | Supply Chain Transparency</p>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p><strong>TraceGuard</strong> <span>Supply chain transparency, from source to shelf.</span></p>
+            <p class="server-label" data-instance-info>Server: checking...</p>
+        </div>
     </footer>
-
 </body>
 </html>
